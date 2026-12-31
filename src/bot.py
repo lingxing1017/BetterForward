@@ -17,6 +17,7 @@ from src.utils.permissions import PermissionManager
 from src.utils.reaction_ack import ReactionAck
 from src.utils.spam_detector_manager import SpamDetectorManager
 from src.utils.spam_detectors import KeywordSpamDetector
+from src.utils.spam_detectors.teleguard_detector import TeleguardSpamDetector
 
 
 class TGBot:
@@ -63,6 +64,8 @@ class TGBot:
         self.spam_detector_manager = SpamDetectorManager()
         self.keyword_detector = KeywordSpamDetector()
         self.spam_detector_manager.register_detector(self.keyword_detector)
+        # Local keywords always take priority; disabled by default until configured.
+        self.spam_detector_manager.register_detector(TeleguardSpamDetector())
 
         self.reaction_ack = ReactionAck(self.bot)
 

@@ -1,0 +1,12 @@
+services:
+  betterforward:
+    # Override the upstream prebuilt image with a local build containing our patch.
+    image: betterforward-teleguard:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      TELEGUARD_ENABLED: "true"
+      TELEGUARD_API_URL: "https://dash.teleguard.cc"
+      TELEGUARD_API_KEY: "${TELEGUARD_API_KEY:?Set TELEGUARD_API_KEY in .env}"
+      TELEGUARD_TIMEOUT: "8"
